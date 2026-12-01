@@ -76,8 +76,12 @@ void add_edges_fosmids(struct fragment* Flist, int fragments, struct SNPfrags* s
 	khash_t(32) *label_node_hash = kh_init(32);
     for (i = 0; i < snps; i++) snpfrag[i].edges = 0;
 
-    int varlist[max_vars];
-    char allelelist[max_vars];
+    int *varlist = (int *) malloc(max_vars * sizeof(int));
+    char *allelelist = (char *) malloc(max_vars * sizeof(char));
+    if (varlist == NULL || allelelist == NULL) {
+        fprintf(stderr, "Unable to allocate variant lists\n");
+        exit(1);
+    }
 
     for (i = 0; i < max_vars; i++){
         varlist[i] = 0;
@@ -141,6 +145,8 @@ void add_edges_fosmids(struct fragment* Flist, int fragments, struct SNPfrags* s
         }
         //else if (snpfrag[i].component ==i || snpfrag[i].edges ==0) singletons++;
     }
+	free(varlist);
+	free(allelelist);
 	kh_destroy(32, label_node_hash);
     if (VERBOSE) fprintf(stdout, "Number of non-trivial connected components %d max-Degree %d connected variants %d coverage-per-variant %f \n", *components, maxdeg, nodes_in_graph, (double) avgdeg / (double) csnps);
 }
