@@ -7,6 +7,12 @@
 #include <float.h>
 #include <assert.h>     /* assert */
 
+#ifdef _WIN32
+static double drand48(void) {
+    return (double) rand() / ((double) RAND_MAX + 1.0);
+}
+#endif
+
 extern int MAX_ITER;
 extern int CONVERGE;
 extern int VERBOSE;
